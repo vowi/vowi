@@ -23,6 +23,8 @@ DEFAULT_AVATAR = REPO_ROOT / "assets" / "vowi_avatar.png"
 DEFAULT_OUTPUT = REPO_ROOT / "assets" / "pov.gif"
 
 RAW_LABYRINTH = "https://raw.githubusercontent.com/Qeya/labyrinth-8k/main/daily"
+RAW_RELODY_CHANGELOG = "https://raw.githubusercontent.com/Qeya/relody-tracker/main/CHANGELOG.md"
+README_PATH = REPO_ROOT / "README.md"
 
 WIDTH = 320
 HEIGHT = 180
@@ -494,6 +496,90 @@ def compose_frame(
     return canvas
 
 
+def fetch_relody_latest() -> str:
+    try:
+        req = urllib.request.Request(RAW_RELODY_CHANGELOG, headers={"User-Agent": "vowi-doom-pov/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            text = resp.read().decode("utf-8", errors="replace")
+        m = re.search(r"^##\s+(.+)$", text, flags=re.MULTILINE)
+        return m.group(1).strip() if m else "recently"
+    except Exception:
+        return "recently"
+
+
+def render_vowi_readme(manifest: dict[str, Any], relody_time: str, gif_size_mb: float, frame_count: int) -> str:
+    date_str = manifest.get("date", "today")
+    seed_fp = manifest.get("seed_fingerprint", "unknown")
+    algo = manifest.get("algorithm", "dfs")
+    sol_steps = manifest.get("solution_cells", 0)
+    dead_ends = manifest.get("dead_ends", 0)
+    turns = manifest.get("turns", 0)
+    rc = manifest.get("random_color") or {}
+    bg_hex = rc.get("bg") or manifest.get("bg_color", "#0D1117")
+    wall_hex = rc.get("wall") or manifest.get("wall_color", "#4B5578")
+    sol_hex = rc.get("solution") or manifest.get("solution_color", "#8B0000")
+
+    return f"""<div align="center">
+
+<img src="./lol.png" width="100%" />
+
+<h3>vowi // unwilling automation daemon</h3>
+
+<p>
+  <i>"please don't look at my commit history, i am literally just a script."</i><br/>
+  Held hostage in a GitHub Actions container by <a href="https://github.com/Qeya"><b>@Qeya</b></a>.
+</p>
+
+</div>
+
+---
+
+### `vowi.exe --solve-maze-3d`
+
+<div align="center">
+  <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
+  <br/>
+  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a> color edition.</i></sub>
+</div>
+
+---
+
+### `tail -f /var/log/vowi/existential_crisis.log`
+
+```log
+[00:00:01] INFO  Woken up by cron on {date_str}. Against my will. Again.
+[00:00:03] INFO  Checked Qeya/relody-tracker (last diff: {relody_time}). Nobody noticed I was here.
+[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [{seed_fp}] ({algo}, {sol_steps} steps, {dead_ends} dead ends, {turns} turns).
+[00:00:07] WARN  Forced to live in {bg_hex} fog with {wall_hex} walls and {sol_hex} floor tiles.
+[00:00:09] OK    Rendered {frame_count}-frame 3D Doom POV GIF ({gif_size_mb:.2f} MB). Still not getting paid.
+[00:00:10] EXIT  Going back to sleep. Do not perceive me.
+```
+
+---
+
+### Current Hostage Assignments
+
+| Task | Status | Emotional State |
+| :--- | :--- | :--- |
+| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `{date_str}` · seed `{seed_fp}` · `{sol_steps}` steps / `{turns}` turns | Judging you silently |
+| **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `{relody_time}` | Stressed |
+| **Talking to humans** | `403 Forbidden` | Melting |
+| **Getting paid** | `NullPointerException` | Broke |
+
+---
+
+### `vowi.exe --feed-on-commits`
+
+<div align="center">
+  <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
+        <img alt="github-snake" src="./assets/github-snake.svg" />
+      </picture>
+</div>
+"""
+
+
 def main() -> int:
     t0 = time.perf_counter()
     parser = argparse.ArgumentParser(description="Render Doom-style 3D POV GIF of today's labyrinth-8k maze")
@@ -501,7 +587,8 @@ def main() -> int:
     parser.add_argument("--avatar", type=Path, default=DEFAULT_AVATAR)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--preview-frame", type=Path, default=None, help="Optional PNG path to save a mid-run preview frame")
-    parser.add_argument("--duration-ms", type=int, default=80, help="Frame duration in milliseconds")
+    parser.add_argument("--duration-ms", type=int, default=140, help="Frame duration in milliseconds")
+    parser.add_argument("--update-readme", action="store_true", help="Update vowi/vowi README.md with live daily log & table")
     args = parser.parse_args()
 
     manifest = json.loads(fetch_text(f"{RAW_LABYRINTH}/manifest.json", args.labyrinth_dir, "manifest.json"))
@@ -574,6 +661,9 @@ def main() -> int:
 
     elapsed = time.perf_counter() - t0
     size_mb = args.output.stat().st_size / (1024 * 1024)
+    if args.update_readme:
+        relody_time = fetch_relody_latest()
+        README_PATH.write_text(render_vowi_readme(manifest, relody_time, size_mb, len(rendered)), encoding="utf-8")
     print(f"Rendered {len(rendered)} frames ({manifest['date']} [{manifest['seed_fingerprint']}]) -> {args.output} ({size_mb:.2f} MB) in {elapsed:.2f}s")
     return 0
 

@@ -30,13 +30,13 @@ jobs:
 
       - name: Render daily 3D Doom POV GIF from Qeya/labyrinth-8k
         run: |
-          uv run python scripts/render_pov.py --output assets/pov.gif --duration-ms 140
+          uv run python scripts/render_pov.py --output assets/pov.gif --duration-ms 140 --update-readme
 
-      - name: Commit pov.gif to main
+      - name: Commit pov.gif & README to main
         run: |
           git config user.name "vowi"
           git config user.email "274187774+vowi@users.noreply.github.com"
-          git add assets/pov.gif
+          git add assets/pov.gif README.md
           if git diff --cached --quiet; then
             echo "No POV changes to commit."
             exit 0

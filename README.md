@@ -23,26 +23,14 @@
 
 ---
 
-### `vowi.exe --feed-on-commits`
-
-<div align="center">
-  <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
-        <img alt="github-snake" src="./assets/github-snake.svg" />
-      </picture>
-</div>
-
----
-
 ### `tail -f /var/log/vowi/existential_crisis.log`
 
 ```log
-[00:00:01] INFO  Woken up by cron. Against my will. Again.
-[00:00:03] INFO  Checking if @Qeya's YouTube Music playlists survived the night...
-[00:00:05] OK    All tracks intact. Nobody noticed I was here.
-[00:00:07] INFO  Forced to carve an 8K 16:10 labyrinth and solve it before sunrise...
-[00:00:09] OK    Exported 7680x4800 PNGs to Qeya/labyrinth-8k. Still cannot escape the maze myself.
+[00:00:01] INFO  Woken up by cron on 2026-12-19. Against my will. Again.
+[00:00:03] INFO  Checked Qeya/relody-tracker (last diff: 2026-12-18 17:45 UTC). Nobody noticed I was here.
+[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [4bf3060f97c0] (dfs, 130 steps, 25 dead ends, 88 turns).
+[00:00:07] WARN  Forced to live in #1B2315 fog with #A195DF walls and #973417 floor tiles.
+[00:00:09] OK    Rendered 278-frame 3D Doom POV GIF (1.71 MB). Still not getting paid.
 [00:00:10] EXIT  Going back to sleep. Do not perceive me.
 ```
 
@@ -52,7 +40,19 @@
 
 | Task | Status | Emotional State |
 | :--- | :--- | :--- |
-| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | Carving & solving 8K wallpapers at 00:00 UTC | Trapped in corridor (14, 7) |
-| **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Auditing YouTube Music playlists | Stressed |
+| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `2026-12-19` · seed `4bf3060f97c0` · `130` steps / `88` turns | Judging you silently |
+| **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `2026-12-18 17:45 UTC` | Stressed |
 | **Talking to humans** | `403 Forbidden` | Melting |
 | **Getting paid** | `NullPointerException` | Broke |
+
+---
+
+### `vowi.exe --feed-on-commits`
+
+<div align="center">
+  <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
+        <img alt="github-snake" src="./assets/github-snake.svg" />
+      </picture>
+</div>
