@@ -24,10 +24,10 @@ DEFAULT_OUTPUT = REPO_ROOT / "assets" / "pov.gif"
 
 RAW_LABYRINTH = "https://raw.githubusercontent.com/Qeya/labyrinth-8k/main/daily"
 
-WIDTH = 384
-HEIGHT = 216
-HUD_H = 34
-VIEW_H = HEIGHT - HUD_H  # 182
+WIDTH = 320
+HEIGHT = 180
+HUD_H = 30
+VIEW_H = HEIGHT - HUD_H  # 150
 FOV = math.radians(68.0)
 
 
@@ -424,8 +424,8 @@ def compose_frame(
 
     # Victory overlay flash
     if escaped:
-        draw.rectangle((92, 62, WIDTH - 92, 102), fill=(13, 17, 23), outline=(63, 185, 80), width=2)
-        draw.text((WIDTH // 2, 82), "ESCAPED! EZ.", anchor="mm", fill=(63, 185, 80), font=font_md)
+        draw.rectangle((66, 54, WIDTH - 66, 92), fill=(13, 17, 23), outline=(63, 185, 80), width=2)
+        draw.text((WIDTH // 2, 73), "ESCAPED! EZ.", anchor="mm", fill=(63, 185, 80), font=font_md)
 
     # Doom-style compact bottom HUD bar
     hud_y = VIEW_H
@@ -435,8 +435,8 @@ def compose_frame(
     # Left panel: Progress bar
     pct = int(round(progress * 100))
     label = "ESCAPED" if escaped else f"SOLVING {pct:3d}%"
-    draw.text((12, hud_y + 5), label, fill=(240, 246, 252), font=font_sm)
-    bar_x0, bar_y0, bar_x1, bar_y1 = 12, hud_y + 19, 152, hud_y + 28
+    draw.text((10, hud_y + 4), label, fill=(240, 246, 252), font=font_sm)
+    bar_x0, bar_y0, bar_x1, bar_y1 = 10, hud_y + 17, 126, hud_y + 25
     draw.rectangle((bar_x0, bar_y0, bar_x1, bar_y1), fill=(9, 13, 19), outline=(72, 79, 88))
     fill_w = int((bar_x1 - bar_x0 - 2) * np.clip(progress, 0.0, 1.0))
     if fill_w > 0:
@@ -455,8 +455,8 @@ def compose_frame(
 
     face_x = WIDTH // 2 - face.width // 2
     bob_y = (1 if (frame_idx % 8 < 4 and not escaped) else 0)
-    face_y = hud_y + 3 + bob_y
-    draw.rectangle((face_x - 2, hud_y + 2, face_x + face.width + 1, hud_y + face.height + 5), fill=(9, 13, 19), outline=(110, 118, 129))
+    face_y = hud_y + 2 + bob_y
+    draw.rectangle((face_x - 2, hud_y + 1, face_x + face.width + 1, hud_y + face.height + 4), fill=(9, 13, 19), outline=(110, 118, 129))
     canvas.paste(face, (face_x, face_y))
 
     # Right panel: Compass + Mood
@@ -486,8 +486,8 @@ def compose_frame(
         mood = "COOKING"
         mood_col = (139, 148, 158)
 
-    draw.text((WIDTH - 12, hud_y + 5), f"DIR: {compass}", anchor="ra", fill=(139, 148, 158), font=font_sm)
-    draw.text((WIDTH - 12, hud_y + 18), mood, anchor="ra", fill=mood_col, font=font_sm)
+    draw.text((WIDTH - 10, hud_y + 4), f"DIR: {compass}", anchor="ra", fill=(139, 148, 158), font=font_sm)
+    draw.text((WIDTH - 10, hud_y + 16), mood, anchor="ra", fill=mood_col, font=font_sm)
 
     return canvas
 
@@ -517,10 +517,10 @@ def main() -> int:
     for wx, wy in waypoints:
         solution_cells[int(wy), int(wx)] = 1
 
-    cam_frames = build_camera_frames(waypoints, turn_frames=2, move_frames_per_cell=3, hold_end_frames=18)
-    faces = load_vowi_faces(args.avatar, size=28)
+    cam_frames = build_camera_frames(waypoints, turn_frames=2, move_frames_per_cell=2, hold_end_frames=14)
+    faces = load_vowi_faces(args.avatar, size=24)
     font_sm = load_font(10)
-    font_md = load_font(16)
+    font_md = load_font(15)
 
     rendered: list[Image.Image] = []
     for idx, (px, py, ang, prog, turn_hint, escaped) in enumerate(cam_frames):
@@ -553,7 +553,7 @@ def main() -> int:
             wall_rgb=wall_rgb,
             frame_idx=idx,
         )
-        rendered.append(img.quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
+        rendered.append(img.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE))
 
     if args.preview_frame and rendered:
         rendered[len(rendered) // 3].convert("RGB").save(args.preview_frame)
