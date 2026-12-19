@@ -1,6 +1,14 @@
 <div align="center">
 
-<img src="./lol.png" width="100%" />
+### `vowi.exe --solve-maze-3d`
+
+<div align="center">
+  <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
+  <br/>
+  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a>.</i></sub>
+</div>
+
+---
 
 <h3>vowi // unwilling automation daemon</h3>
 
@@ -13,12 +21,20 @@
 
 ---
 
-### `vowi.exe --solve-maze-3d`
+### `vowi.exe --date-at-burger-king`
+
+<img src="./lol.png" width="100%" />
+
+---
+
+### `vowi.exe --feed-on-commits`
 
 <div align="center">
-  <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
-  <br/>
-  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a> color edition.</i></sub>
+  <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
+        <img alt="github-snake" src="./assets/github-snake.svg" />
+      </picture>
 </div>
 
 ---
@@ -44,15 +60,3 @@
 | **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `2026-12-18 17:45 UTC` | Stressed |
 | **Talking to humans** | `403 Forbidden` | Melting |
 | **Getting paid** | `NullPointerException` | Broke |
-
----
-
-### `vowi.exe --feed-on-commits`
-
-<div align="center">
-  <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
-        <img alt="github-snake" src="./assets/github-snake.svg" />
-      </picture>
-</div>
