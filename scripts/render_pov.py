@@ -382,6 +382,7 @@ def compose_frame(
     faces: dict[str, Image.Image],
     font_sm: ImageFont.ImageFont,
     font_md: ImageFont.ImageFont,
+    bg_rgb: np.ndarray,
     sol_rgb: np.ndarray,
     wall_rgb: np.ndarray,
     frame_idx: int,
@@ -390,24 +391,25 @@ def compose_frame(
     canvas.paste(Image.fromarray(viewport), (0, 0))
     draw = ImageDraw.Draw(canvas)
 
-    # Top-left corner minimap
+    # Top-left corner minimap using today's actual maze colors (walls over bg)
     gh, gw = walls.shape
     scale = 2
     mm_x0, mm_y0 = 8, 8
     mm_w, mm_h = gw * scale, gh * scale
-    draw.rectangle((mm_x0 - 2, mm_y0 - 2, mm_x0 + mm_w + 1, mm_y0 + mm_h + 1), fill=(9, 13, 19), outline=(72, 79, 88))
+    bg_tuple = tuple(int(v) for v in bg_rgb)
+    wall_tuple = tuple(int(v) for v in wall_rgb)
+    draw.rectangle((mm_x0 - 2, mm_y0 - 2, mm_x0 + mm_w + 1, mm_y0 + mm_h + 1), fill=bg_tuple, outline=wall_tuple)
     for my in range(gh):
         for mx in range(gw):
-            if walls[my, mx] == 0:
-                draw.rectangle((mm_x0 + mx * scale, mm_y0 + my * scale, mm_x0 + mx * scale + scale - 1, mm_y0 + my * scale + scale - 1), fill=(36, 44, 58))
+            if walls[my, mx] == 1:
+                draw.rectangle((mm_x0 + mx * scale, mm_y0 + my * scale, mm_x0 + mx * scale + scale - 1, mm_y0 + my * scale + scale - 1), fill=wall_tuple)
 
-    # Draw walked portion of path
-    walked_count = max(1, int(progress * (len(waypoints) - 1)))
+    # Draw walked portion of path as a connected line
+    walked_count = max(1, int(progress * (len(waypoints) - 1)) + 1)
     sol_tuple = tuple(int(v) for v in sol_rgb)
-    for wx, wy in waypoints[:walked_count]:
-        sx = mm_x0 + int(wx * scale)
-        sy = mm_y0 + int(wy * scale)
-        draw.point((sx, sy), fill=sol_tuple)
+    if walked_count >= 2:
+        pts = [(mm_x0 + int(wx * scale), mm_y0 + int(wy * scale)) for wx, wy in waypoints[:walked_count]]
+        draw.line(pts, fill=sol_tuple, width=1)
 
     # Exit dot
     ex, ey = waypoints[-1]
@@ -549,6 +551,7 @@ def main() -> int:
             faces=faces,
             font_sm=font_sm,
             font_md=font_md,
+            bg_rgb=bg_rgb,
             sol_rgb=sol_rgb,
             wall_rgb=wall_rgb,
             frame_idx=idx,
