@@ -1,0 +1,45 @@
+name: render doom pov
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pov-main
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.VOWI_PAT || github.token }}
+          fetch-depth: 1
+          persist-credentials: true
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Render daily 3D Doom POV GIF from Qeya/labyrinth-8k
+        run: |
+          uv run python scripts/render_pov.py --output assets/pov.gif --duration-ms 100
+
+      - name: Commit pov.gif to main
+        run: |
+          git config user.name "vowi"
+          git config user.email "274187774+vowi@users.noreply.github.com"
+          git add assets/pov.gif
+          if git diff --cached --quiet; then
+            echo "No POV changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(pov): render 3D maze walkthrough $(date -u +'%Y-%m-%d')"
+          git push origin HEAD:main

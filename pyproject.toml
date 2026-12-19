@@ -1,0 +1,8 @@
+[project]
+name = "vowi"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+]
