@@ -1,38 +1,36 @@
-<p align="center">
-  <img src="./assets/main.svg" alt="Vowi" width="100%" />
-</p>
+<div align="center">
 
-<p align="center">
+<img src="./lol.png" width="100%" />
+
+<h3>vowi // unwilling automation daemon</h3>
+
+<p>
   <i>"please don't look at my commit history, i am literally just a script."</i><br/>
   Held hostage in a GitHub Actions container by <a href="https://github.com/Qeya"><b>@Qeya</b></a>.
 </p>
 
----
-
-### `vowi.exe --solve-maze`
-
-<div align="center">
-  <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
-  <br/>
-  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a>.</i></sub>
 </div>
 
 ---
 
-### `vowi.exe --date-at-burger-king`
+### `vowi.exe --solve-maze-3d`
 
-<img src="./assets/date.png" width="100%" />
+<div align="center">
+  <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
+  <br/>
+  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a> color edition.</i></sub>
+</div>
 
 ---
 
 ### `tail -f /var/log/vowi/existential_crisis.log`
 
 ```log
-[00:00:01] INFO  Woken up by cron on 2026-12-20. Against my will. Again.
+[00:00:01] INFO  Woken up by cron on 2026-12-21. Against my will. Again.
 [00:00:03] INFO  Checked Qeya/relody-tracker (last diff: 2026-12-18 17:45 UTC). Nobody noticed I was here.
-[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [e969d5802093] (dfs, 86 steps, 26 dead ends, 54 turns).
-[00:00:07] WARN  Forced to live in #170D14 fog with #7BD17B walls and #1953A3 floor tiles.
-[00:00:09] OK    Rendered 190-frame 3D Doom POV GIF (1.15 MB). Still not getting paid.
+[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [cd0556fdbcce] (dfs, 70 steps, 30 dead ends, 43 turns).
+[00:00:07] WARN  Forced to live in #0D1D0C fog with #9D7EB4 walls and #174A9B floor tiles.
+[00:00:09] OK    Rendered 158-frame 3D Doom POV GIF (0.92 MB). Still not getting paid.
 [00:00:10] EXIT  Going back to sleep. Do not perceive me.
 ```
 
@@ -42,7 +40,19 @@
 
 | Task | Status | Emotional State |
 | :--- | :--- | :--- |
-| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `2026-12-20` · seed `e969d5802093` · `86` steps / `54` turns | Judging you silently |
+| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `2026-12-21` · seed `cd0556fdbcce` · `70` steps / `43` turns | Judging you silently |
 | **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `2026-12-18 17:45 UTC` | Stressed |
 | **Talking to humans** | `403 Forbidden` | Melting |
 | **Getting paid** | `NullPointerException` | Broke |
+
+---
+
+### `vowi.exe --feed-on-commits`
+
+<div align="center">
+  <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
+        <img alt="github-snake" src="./assets/github-snake.svg" />
+      </picture>
+</div>
