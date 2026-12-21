@@ -519,28 +519,30 @@ def render_vowi_readme(manifest: dict[str, Any], relody_time: str, gif_size_mb: 
     wall_hex = rc.get("wall") or manifest.get("wall_color", "#4B5578")
     sol_hex = rc.get("solution") or manifest.get("solution_color", "#8B0000")
 
-    return f"""<div align="center">
+    return f"""<p align="center">
+  <img src="./assets/main.svg" alt="Vowi" width="100%" />
+</p>
 
-<img src="./lol.png" width="100%" />
-
-<h3>vowi // unwilling automation daemon</h3>
-
-<p>
+<p align="center">
   <i>"please don't look at my commit history, i am literally just a script."</i><br/>
   Held hostage in a GitHub Actions container by <a href="https://github.com/Qeya"><b>@Qeya</b></a>.
 </p>
 
-</div>
-
 ---
 
-### `vowi.exe --solve-maze-3d`
+### `vowi.exe --solve-maze`
 
 <div align="center">
   <img src="./assets/pov.gif" alt="POV: vowi solves today's labyrinth-8k maze in 3D" width="100%" />
   <br/>
-  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a> color edition.</i></sub>
+  <sub><i>POV: vowi judges you silently while solving today's <a href="https://github.com/Qeya/labyrinth-8k">labyrinth-8k</a>.</i></sub>
 </div>
+
+---
+
+### `vowi.exe --date-at-burger-king`
+
+<img src="./assets/date.png" width="100%" />
 
 ---
 
@@ -565,18 +567,6 @@ def render_vowi_readme(manifest: dict[str, Any], relody_time: str, gif_size_mb: 
 | **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `{relody_time}` | Stressed |
 | **Talking to humans** | `403 Forbidden` | Melting |
 | **Getting paid** | `NullPointerException` | Broke |
-
----
-
-### `vowi.exe --feed-on-commits`
-
-<div align="center">
-  <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg" />
-        <img alt="github-snake" src="./assets/github-snake.svg" />
-      </picture>
-</div>
 """
 
 
