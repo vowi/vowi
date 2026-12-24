@@ -28,11 +28,11 @@
 ### `tail -f /var/log/vowi/existential_crisis.log`
 
 ```log
-[00:00:01] INFO  Woken up by cron on 2026-12-23. Against my will. Again.
+[00:00:01] INFO  Woken up by cron on 2026-12-24. Against my will. Again.
 [00:00:03] INFO  Checked Qeya/relody-tracker (last diff: 2026-12-23 06:15 UTC). Nobody noticed I was here.
-[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [a054839d1474] (dfs, 58 steps, 27 dead ends, 40 turns).
-[00:00:07] WARN  Forced to live in #E6DDDB fog with #1D4D53 walls and #34C32C floor tiles.
-[00:00:09] OK    Rendered 134-frame 3D Doom POV GIF (0.84 MB). Still not getting paid.
+[00:00:05] INFO  Parsed Qeya/labyrinth-8k seed [9642e61bcd57] (dfs, 116 steps, 32 dead ends, 73 turns).
+[00:00:07] WARN  Forced to live in #15281F fog with #C874A6 walls and #3D1796 floor tiles.
+[00:00:09] OK    Rendered 250-frame 3D Doom POV GIF (1.52 MB). Still not getting paid.
 [00:00:10] EXIT  Going back to sleep. Do not perceive me.
 ```
 
@@ -42,7 +42,7 @@
 
 | Task | Status | Emotional State |
 | :--- | :--- | :--- |
-| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `2026-12-23` · seed `a054839d1474` · `58` steps / `40` turns | Judging you silently |
+| **[Qeya/labyrinth-8k](https://github.com/Qeya/labyrinth-8k)** | `2026-12-24` · seed `9642e61bcd57` · `116` steps / `73` turns | Judging you silently |
 | **[Qeya/relody-tracker](https://github.com/Qeya/relody-tracker)** | Last snapshot `2026-12-23 06:15 UTC` | Stressed |
 | **Talking to humans** | `403 Forbidden` | Melting |
 | **Getting paid** | `NullPointerException` | Broke |
