@@ -9,8 +9,10 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import re
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -47,12 +49,39 @@ def boost_color(rgb: np.ndarray, factor: float = 1.35, floor_lum: float = 70.0) 
     return out
 
 
-def fetch_text(url: str, local_dir: Path | None, filename: str) -> str:
+RETRYABLE_HTTP_CODES = {429, 500, 502, 503, 504}
+
+
+def fetch_text(
+    url: str,
+    local_dir: Path | None,
+    filename: str,
+    *,
+    retries: int = 5,
+    base_delay: float = 2.0,
+) -> str:
     if local_dir is not None:
         return (local_dir / filename).read_text(encoding="utf-8")
+
     req = urllib.request.Request(url, headers={"User-Agent": "vowi-doom-pov/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read().decode("utf-8")
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return resp.read().decode("utf-8")
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt == retries:
+                raise
+            delay = base_delay * (2 ** (attempt - 1)) + random.uniform(0, 1.0)
+            print(f"Fetch {url} got HTTP {exc.code} (attempt {attempt}/{retries}); retrying in {delay:.1f}s")
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt == retries:
+                raise
+            delay = base_delay * (2 ** (attempt - 1)) + random.uniform(0, 1.0)
+            print(f"Fetch {url} failed with {exc!r} (attempt {attempt}/{retries}); retrying in {delay:.1f}s")
+            time.sleep(delay)
+
+    raise RuntimeError(f"Unreachable: failed to fetch {url}")
 
 
 def parse_svg_paths(svg_text: str) -> tuple[list[tuple[tuple[int, int], tuple[int, int]]], list[tuple[int, int]]]:
